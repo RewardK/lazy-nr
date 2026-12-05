@@ -16,7 +16,7 @@ app de windows facuta pt factiunea news reporters de pe bugged.ro (samp). se ocu
 
 citeste chatlog.txt din joc, foloseste gemini ca sa scrie anunturile si le trimite in joc ca si cum ai scrie tu (aduce fereastra samp in fata, lipeste, enter). fiecare anunt trece printr-un validator local scris dupa ghidul reporterului si regulamentul intern inainte sa plece.
 
-versiune 2.0.0.0, un singur exe, fara instalare, win 10/11.
+versiune 2.0.2.0, un singur exe, fara instalare, win 10/11.
 
 app-ul e gratis. nu costa nimic si nu vand nimic. dar il dau doar celor carora vreau eu sa-l dau: porneste doar cu cheie de licenta. vrei acces? scrie-mi pe discord: @georege
 
@@ -24,8 +24,8 @@ app-ul e gratis. nu costa nimic si nu vand nimic. dar il dau doar celor carora v
 
 iei `Lazy NR by RewardK.exe` din [releases](../../releases/latest) si il pornesti.
 
-* marime: 53.924.552 bytes
-* sha256: f36506163bec8ca819d1208775cb31f7a1c8e0bf9ea74b8e4984c384659ffa85
+* marime: 54.020.571 bytes
+* sha256: 461e36d1f04f49086f771daac91302734970e9a53c32e2f1d3f3bae17b873146
 
 exe-ul nu e semnat, deci smartscreen o sa se planga prima data (more info -> run anyway). daca vrei sa fii sigur verifici hash-ul si il bagi pe [virustotal](https://www.virustotal.com/gui/home/upload).
 
@@ -233,13 +233,34 @@ cand vrei doar sa vezi cum ar arata un anunt, fara sa publici.
 
 ## no autoclicker
 
+![no autoclicker - ghid](docs/screenshots/alerts-setup.png)
+
+prima data cand intri pe pagina iti apare un ghid pas cu pas, ca la un installer: numele din joc, daca vrei sa fii anuntat, verificarea staff-ului, ce sa faca (doar sa te anunte / sa raspunda / sa raspunda si sa caute informatii), cine formuleaza raspunsul (ai local, gemini sau fara ai), siguranta si un test la final. la fiecare pas iti zice de ce e buna setarea, iar ce e marcat "recomandat" e alegerea sigura. il poti relua oricand din buton "ghid".
+
+![no autoclicker - mod](docs/screenshots/alerts-setup-mode.png)
+
 ![no autoclicker](docs/screenshots/alerts.png)
 
-cand te intreaba un admin/helper daca esti la pc, app-ul vede si raspunde in locul tau.
+cand te verifica un admin/helper, app-ul vede si raspunde in locul tau. nu doar la "esti la pc?", ci si la intrebari si sarcini.
 
-* citeste toate chat-urile (whisper, pm, sms, admin, public) si da un scor fiecarei linii: e pt tine, intreaba de pc/afk/autoclick, ameninta cu sanctiune, e de la cineva din lista ta de staff
+* sus vezi dintr-o privire: protectia pornita sau nu, cati admini/helperi sunt online, ce ai si ce face
+* "testeaza un mesaj": scrii ceva ca de la un admin si vezi exact ce ar raspunde. nu trimite nimic in joc
+* ai local instalat automat: daca nu ai ollama, il descarca de pe ollama.com, ii verifica semnatura (ollama inc.), il instaleaza si descarca modelul. tu alegi doar discul, iti arata cat spatiu liber ai pe fiecare (trebuie ~10 gb fara ollama, ~4 gb daca il ai deja)
+
+* citeste toate chat-urile (whisper, pm, sms, admin, public), dar ia in seama doar ce e scris de un om catre tine: privat, canal de staff, cineva din lista ta de staff sau mesaj cu numele tau
+* mesajele de sistem nu mai conteaza (gen "X was kicked by AdmBot for being AFK"), nici jucatorii care vorbesc intre ei
+* verifica intai daca vine de la staff: da singur /admins si /helpers (la 15 min, nu in AG/payday, si imediat cand apare ceva suspect). daca cel care scrie nu e acolo, nu raspunde. bifa e pornita din start, o poti opri
 * peste prag: banner rosu, sunet, notificare windows si anunturile noi asteapta pana confirmi
-* raspunde singur pe chatul public cu ceva scurt ("da ma normal ca sunt"), scris de gemini sau fix
+* opreste /chatflood la detectie (pornit din start): autoclickerul se face de obicei cu /chatflood, asa ca app-ul aduce fereastra samp in fata si scrie /chatflood (clasic, nu prin cleo), inainte sa raspunda. o data pe minut, ca sa nu-l reporneasca
+* "cat face 2+2" -> raspunde "4" direct, calculat local, fara gemini
+* "ce factiune ai", "ce level ai", "cati bani ai" -> da singur /id, /stats, /number sau /time, citeste ce iese in chat si raspunde dupa asta ("sunt in news reporters rank 1")
+* "scrie 4821", intrebari de samp sau de cultura generala -> raspunde gemini, care stie cum merge samp si bugged.ro
+* gemini zice si daca e fals pozitiv; atunci nu trimite nimic si anunturile continua. de la staff-ul tau sau de pe canalul de staff raspunde oricum
+* da doar comenzi care afiseaza ceva. /q, /pay, /kill, /f, /news, /w si altele care fac ceva nu le da niciodata, chiar daca i le cere cineva
+* poti adauga alte comenzi de citire in setari (ex. jobs, licenses) si poti opri comenzile de tot
+* poate rula pe un model ai local (ollama + qwen3.5:4b, ~3 gb, merge pe placa video): fara internet, fara limite, ~1-2 secunde. setare "motor ai": auto (local, apoi gemini), doar local sau doar gemini (in setari avansate)
+* calculele, "scrie x", prezenta si intrebarile despre cont (factiune, level, rank, id) le rezolva direct, fara niciun model; datele din /id le tine minte 30 min
+* raspunsul e scurt, ca de jucator ("da ma normal ca sunt"); daca gemini nu merge, pleaca mesajul fix
 * ai \~2s sa-l anulezi. butoane: trimite acum, regenereaza, anuleaza, am raspuns eu
 * daca raspunsul nu pleaca in 2 min da /q, sa nu ramai cu autoclickerul pornit
 * max 5 raspunsuri pe ora, fara dubluri la aceeasi somatie
